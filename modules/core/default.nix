@@ -14,6 +14,8 @@
     ./libreoffice.nix
     ./onlyoffice.nix
     ./desktop.nix
+    ./sessions.nix
+    ./screen-capture.nix
     ./flatpak.nix
     ./fonts.nix
     ./jetbrains.nix

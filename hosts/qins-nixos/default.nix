@@ -17,6 +17,22 @@
   # Desktop environment: "gnome", "plasma" or "cosmic". Rebuild after changing.
   my.desktop = "gnome";
 
+  # GNOME tiling extension: "mosaic", "paperwm", "pop-shell", "tiling-shell"
+  # or null.
+  my.gnome.tiling = "paperwm";
+
+  # Extra login sessions ("niri", "umbriel", "hyprland", "mango", "sway") and
+  # the shell inside them ("noctalia", "dux" or null). GNOME stays the default
+  # at the login screen.
+  my.sessions = [
+    "niri"
+    "umbriel"
+    "hyprland"
+    "mango"
+    "sway"
+  ];
+  my.shell = "noctalia";
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"

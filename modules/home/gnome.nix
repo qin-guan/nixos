@@ -60,6 +60,16 @@
 
     dconf.settings = {
       "org/gnome/desktop/interface".monospace-font-name = "JetBrainsMono Nerd Font 10";
+
+      # GNOME 51 dropped the built-in terminal shortcut.
+      "org/gnome/settings-daemon/plugins/media-keys".custom-keybindings = [
+        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal/"
+      ];
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal" = {
+        name = "Terminal";
+        command = "ghostty";
+        binding = "<Super>t";
+      };
     };
   };
 }

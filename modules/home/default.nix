@@ -25,8 +25,13 @@
     ./git.nix
     ./gnome.nix
     ./hyprland.nix
+    ./mosaic.nix
+    ./paperwm.nix
+    ./pop-shell.nix
+    ./tiling-shell.nix
     ./jujutsu.nix
     ./mise.nix
+    ./niri.nix
     ./packages.nix
     ./pi-coding-agent.nix
     ./plasma.nix

@@ -1,0 +1,21 @@
+--- a/core/internal/greeter/session_launcher.go
++++ b/core/internal/greeter/session_launcher.go
+@@ -197,7 +197,17 @@
+ 		return fmt.Errorf("session %q command %q not found: %w", sessionID, argv[0], err)
+ 	}
+ 
+-	env := append(os.Environ(), sessionEnv(sessionID, entry)...)
++	// The greeter UI already passes these through greetd. Appending them
++	// again gives the session each variable twice, which systemd rejects
++	// when GNOME uploads its environment. Set them in place instead.
++	for _, kv := range sessionEnv(sessionID, entry) {
++		if key, value, ok := strings.Cut(kv, "="); ok {
++			if err := os.Setenv(key, value); err != nil {
++				return err
++			}
++		}
++	}
++	env := os.Environ()
+ 	redirectSessionOutput()
+ 	return syscall.Exec(resolved, argv, env)
+ }
