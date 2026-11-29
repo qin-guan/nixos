@@ -31,7 +31,7 @@
     "mango"
     "sway"
   ];
-  my.shell = "noctalia";
+  my.shell = "dux";
 
   nix.settings.experimental-features = [
     "nix-command"
