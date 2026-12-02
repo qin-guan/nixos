@@ -38,7 +38,7 @@
     };
 
     mise = {
-      url = "github:jdx/mise?ref=v2026.11.16";
+      url = "github:jdx/mise?ref=v2026.12.1";
     };
 
     flox = {
