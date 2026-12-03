@@ -1,0 +1,57 @@
+--- a/quickshell/Modules/Lock/Widgets/LockAuthWidget.qml
++++ b/quickshell/Modules/Lock/Widgets/LockAuthWidget.qml
+@@ -711,11 +711,35 @@
+                             root.pam.submitPassword();
+                     }
+                     Keys.onPressed: event => handleKey(event)
++                    Keys.onReleased: event => handleKeyRelease(event)
++
++                    // Esc with nothing typed turns the screens off, as on
++                    // GNOME and Plasma. It waits for the key's release: the
++                    // compositor wakes the screens on any input, release
++                    // included.
++                    property bool escapeTurnsScreensOff: false
++
++                    function handleKeyRelease(event) {
++                        if (event.key !== Qt.Key_Escape || event.isAutoRepeat || !escapeTurnsScreensOff)
++                            return;
++                        escapeTurnsScreensOff = false;
++                        event.accepted = true;
++                        if (root.demoMode || !IdleService.isSessionLockSecure || !IdleService.lockComponent)
++                            return;
++                        // What `dms ipc call lock lockAndOutputsOff` does
++                        // with fade-to-DPMS off: no grace period, since the
++                        // key is a deliberate request.
++                        IdleService.lockPowerOffRequested = true;
++                        IdleService.lockComponent.applyMonitorsOff();
++                    }
+ 
+                     function handleKey(event) {
+                         if (root.demoMode)
+                             return;
+ 
++                        if (!event.isAutoRepeat)
++                            escapeTurnsScreensOff = false;
++
+                         root.pam.retryFprintOnActivity();
+ 
+                         if (root.unlocking) {
+@@ -734,6 +758,10 @@
+                                 event.accepted = true;
+                                 return;
+                             }
++                            // Held down, Esc's repeats clear the field
++                            // without arming this.
++                            if (!event.isAutoRepeat && text.length === 0)
++                                escapeTurnsScreensOff = true;
+                             clear();
+                             root.lockHost.setInputRevealed(false);
+                             passwordBox.showPassword = false;
+@@ -851,6 +879,7 @@
+                             inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
+                             KeyNavigation.tab: passwordField.KeyNavigation.tab
+                             KeyNavigation.backtab: passwordField.KeyNavigation.backtab
++                            Keys.onReleased: event => passwordField.handleKeyRelease(event)
+                             Keys.onPressed: event => {
+                                 passwordField.handleKey(event);
+                                 if (!event.accepted && (event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier)))

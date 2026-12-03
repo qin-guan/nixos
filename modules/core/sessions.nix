@@ -342,7 +342,25 @@ in
     # Dux Shell (formerly DankMaterialShell): Quickshell-based shell.
     # https://github.com/duxlabs-dev/dux-shell
     (lib.mkIf (shell == "dux") {
-      programs.dux-shell.enable = true;
+      programs.dux-shell = {
+        enable = true;
+
+        # On the lock screen, Esc with nothing typed turns the screens off, as
+        # on GNOME and Plasma. Dux's Esc only clears the password. The shell's
+        # QML lives in ../quickshell, outside the Go module the build starts
+        # in, and is read-only until made writable.
+        package = pkgs.dux-shell.overrideAttrs (old: {
+          prePatch = (old.prePatch or "") + ''
+            chmod -R u+w ../quickshell
+          '';
+          patches = (old.patches or [ ]) ++ [ ./patches/dux-shell-lock-escape-screens-off.patch ];
+          patchFlags = [
+            "-p1"
+            "-d"
+            ".."
+          ];
+        });
+      };
 
       # The module installs the packaged dms.service and has it wanted by
       # graphical-session.target, which GNOME reaches too. Only the selected
