@@ -25,7 +25,6 @@
   environment.etc = {
     "1password/custom_allowed_browsers" = {
       text = ''
-        floorp
         zen-beta
       '';
       mode = "0755";
