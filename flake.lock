@@ -7,16 +7,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796257328,
-        "narHash": "sha256-zeW0WrlgCEoYZ0/WAK9YDN6bMVskw1Ql7+uChh0ZwsY=",
+        "lastModified": 1797170487,
+        "narHash": "sha256-OJz531b7k80y7PZk2s5b8lRdeDzjmmXSDDefB6EYifY=",
         "owner": "microsoft",
         "repo": "aspire",
-        "rev": "e9704cd094d81a3b543b3e88a8fa8adc7cf8c9c8",
+        "rev": "4b45a7b8e643832f52833b30c4d160e969d6a702",
         "type": "github"
       },
       "original": {
         "owner": "microsoft",
-        "ref": "update-baseline-17.0.0",
+        "ref": "main",
         "repo": "aspire",
         "type": "github"
       }
@@ -500,11 +500,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1785762349,
-        "narHash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ=",
+        "lastModified": 1797184887,
+        "narHash": "sha256-Z0iM55+w5aV4in4HWxaW59f2GmDpcpD6imwwUJmgbzg=",
         "owner": "nix-community",
         "repo": "plasma-manager",
-        "rev": "a19a2a029fa180911bd89c554dca1616e10f4c1d",
+        "rev": "d6a5bbf2124e734318b295fc6ed482611bf210dc",
         "type": "github"
       },
       "original": {

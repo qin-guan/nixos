@@ -46,7 +46,7 @@
     };
 
     aspire = {
-      url = "github:microsoft/aspire?ref=update-baseline-17.0.0";
+      url = "github:microsoft/aspire?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
