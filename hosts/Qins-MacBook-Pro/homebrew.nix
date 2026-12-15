@@ -11,15 +11,11 @@
   homebrew = {
     enable = true;
 
-    # Spaceman's homebrew/cask entry is the original, stuck at 1.0; this tap
-    # carries the maintained fork.
-    taps = [
-      "ruittenb/tap"
-    ];
+    # Uninstalls every formula, cask and tap not declared in this
+    # configuration, so switching my.windowManager removes the previous cask.
+    onActivation.cleanup = "uninstall";
 
     casks = [
-      "omniwm"
-      "ruittenb/tap/spaceman"
       "telegram"
       "whatsapp"
     ];

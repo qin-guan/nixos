@@ -9,6 +9,7 @@
   imports = [
     ./home-manager.nix
     ./homebrew.nix
+    ./window-manager.nix
 
     ../../modules/core/nixpkgs.nix
   ];
@@ -16,6 +17,9 @@
   nixpkgs.hostPlatform = system;
 
   networking.hostName = hostname;
+
+  # One of "omniwm", "aerospace", "rift", "paneru", "spaceman", or null.
+  my.windowManager = "paneru";
 
   system.primaryUser = username;
   users.users.${username}.home = "/Users/${username}";
