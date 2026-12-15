@@ -1,5 +1,5 @@
 {
-  description = "Qin Guan's NixOS configuration";
+  description = "Qin Guan's NixOS and nix-darwin configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -7,6 +7,11 @@
 
     disko = {
       url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -61,6 +66,7 @@
       nixpkgs,
       nixpkgs-unstable,
       disko,
+      nix-darwin,
       home-manager,
       plasma-manager,
       nix-flatpak,
@@ -77,6 +83,9 @@
       system = "x86_64-linux";
       username = "qinguan";
       hostname = "qins-nixos";
+
+      darwinSystem = "aarch64-darwin";
+      darwinHostname = "qins-macbook";
 
       # Arguments shared by NixOS modules.
       specialArgs = {
@@ -117,6 +126,19 @@
           }
 
           ./hosts/${hostname}
+        ];
+      };
+
+      darwinConfigurations.${darwinHostname} = nix-darwin.lib.darwinSystem {
+        specialArgs = specialArgs // {
+          system = darwinSystem;
+          hostname = darwinHostname;
+        };
+
+        modules = [
+          home-manager.darwinModules.home-manager
+
+          ./hosts/${darwinHostname}
         ];
       };
     };
