@@ -22,5 +22,5 @@
     "flakes"
   ];
 
-  system.stateVersion = 6;
+  system.stateVersion = 7;
 }
