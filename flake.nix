@@ -135,7 +135,11 @@
           hostname = darwinHostname;
         };
 
-        modules = [ ./hosts/${darwinHostname} ];
+        modules = [
+          home-manager.darwinModules.home-manager
+
+          ./hosts/${darwinHostname}
+        ];
       };
     };
 }

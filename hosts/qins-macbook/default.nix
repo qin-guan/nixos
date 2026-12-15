@@ -7,6 +7,8 @@
 
 {
   imports = [
+    ./home-manager.nix
+
     ../../modules/core/nixpkgs.nix
   ];
 

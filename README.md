@@ -2,7 +2,7 @@
 
 This repository contains the NixOS and Home Manager configuration for `qins-nixos`, and the nix-darwin configuration for `qins-macbook`.
 
-The macOS host is a bare skeleton in `hosts/qins-macbook/`: it shares `modules/core/nixpkgs.nix` and installs nothing yet. Apply it with `sudo darwin-rebuild switch --flake .` (or `just update-darwin`).
+The macOS host is a bare skeleton in `hosts/qins-macbook/`: it shares `modules/core/nixpkgs.nix`, wires up Home Manager with an empty home in `hosts/qins-macbook/home.nix`, and installs nothing yet. Apply it with `sudo darwin-rebuild switch --flake .` (or `just update-darwin`).
 
 Packages normally come from stable `nixpkgs`. Packages from `nixos-unstable` are available as `pkgs.unstable`:
 
