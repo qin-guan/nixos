@@ -8,6 +8,7 @@
 {
   imports = [
     ./home-manager.nix
+    ./homebrew.nix
 
     ../../modules/core/nixpkgs.nix
   ];

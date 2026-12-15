@@ -1,8 +1,8 @@
 # NixOS Configuration
 
-This repository contains the NixOS and Home Manager configuration for `qins-nixos`, and the nix-darwin configuration for `qins-macbook`.
+This repository contains the NixOS and Home Manager configuration for `qins-nixos`, and the nix-darwin configuration for `Qins-MacBook-Pro`.
 
-The macOS host is a bare skeleton in `hosts/qins-macbook/`: it shares `modules/core/nixpkgs.nix`, and wires up Home Manager; user apps go in `hosts/qins-macbook/home.nix`. Apply it with `sudo darwin-rebuild switch --flake .` (or `just update-darwin`).
+The macOS host is a bare skeleton in `hosts/Qins-MacBook-Pro/`: it shares `modules/core/nixpkgs.nix`, and wires up Home Manager. Homebrew itself is installed by nix-homebrew, and apps are Homebrew casks declared in `hosts/Qins-MacBook-Pro/homebrew.nix`. Apply it with `sudo darwin-rebuild switch --flake .` (or `just update-darwin`).
 
 Packages normally come from stable `nixpkgs`. Packages from `nixos-unstable` are available as `pkgs.unstable`:
 

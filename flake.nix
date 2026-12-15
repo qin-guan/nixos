@@ -15,6 +15,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-homebrew = {
+      url = "github:zhaofengli/nix-homebrew";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -67,6 +71,7 @@
       nixpkgs-unstable,
       disko,
       nix-darwin,
+      nix-homebrew,
       home-manager,
       plasma-manager,
       nix-flatpak,
@@ -85,7 +90,7 @@
       hostname = "qins-nixos";
 
       darwinSystem = "aarch64-darwin";
-      darwinHostname = "qins-macbook";
+      darwinHostname = "Qins-MacBook-Pro";
 
       # Arguments shared by NixOS modules.
       specialArgs = {
@@ -137,6 +142,7 @@
 
         modules = [
           home-manager.darwinModules.home-manager
+          nix-homebrew.darwinModules.nix-homebrew
 
           ./hosts/${darwinHostname}
         ];
