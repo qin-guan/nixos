@@ -11,6 +11,10 @@
   homebrew = {
     enable = true;
 
+    # Uninstalls every formula, cask and tap not declared in this
+    # configuration, so switching my.windowManager removes the previous cask.
+    onActivation.cleanup = "uninstall";
+
     casks = [
       "telegram"
       "whatsapp"
