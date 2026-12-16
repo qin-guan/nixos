@@ -5,9 +5,7 @@
 let
   casks = {
     alfred = "alfred";
-    quicksilver = "quicksilver";
     monarch = "monarch";
-    launchbar6 = "launchbar";
   };
 in
 {

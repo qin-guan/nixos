@@ -19,10 +19,10 @@
 
   networking.hostName = hostname;
 
-  # One of "omniwm", "aerospace", "rift", "paneru", "spaceman", or null.
+  # One of "omniwm", "rift", "paneru", "spaceman", or null.
   my.windowManager = "paneru";
 
-  # One of "alfred", "quicksilver", "monarch", "launchbar6", or null.
+  # One of "alfred", "monarch", or null.
   my.launcher = "alfred";
 
   system.primaryUser = username;

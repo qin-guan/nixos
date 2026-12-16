@@ -18,7 +18,6 @@ in
     type = lib.types.nullOr (
       lib.types.enum [
         "omniwm"
-        "aerospace"
         "rift"
         "paneru"
         "spaceman"
@@ -26,8 +25,8 @@ in
     );
     default = null;
     description = ''
-      Tiling window manager to install and run, or null for none. AeroSpace,
-      Rift and Paneru are Nix packages started at login by launchd; OmniWM and
+      Tiling window manager to install and run, or null for none. Rift and
+      Paneru are Nix packages started at login by launchd; OmniWM and
       Spaceman are Homebrew casks that start themselves once opened.
     '';
   };
@@ -42,12 +41,6 @@ in
     home-manager.users.${username} =
       { pkgs, ... }:
       {
-        # AeroSpace: i3-like workspaces. https://github.com/nikitabobko/AeroSpace
-        programs.aerospace = lib.mkIf (is "aerospace") {
-          enable = true;
-          launchd.enable = true;
-        };
-
         # Paneru: sliding, scrollable tiling. https://github.com/karinushka/paneru
         services.paneru.enable = is "paneru";
 
