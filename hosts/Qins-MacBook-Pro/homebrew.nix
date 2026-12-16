@@ -19,6 +19,7 @@
       "little-snitch"
       "telegram"
       "whatsapp"
+      "zen"
     ];
   };
 }
