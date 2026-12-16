@@ -16,6 +16,10 @@
     onActivation.cleanup = "uninstall";
 
     casks = [
+      "1password"
+      "1password-cli"
+      "crest-browser"
+      "helium-browser"
       "little-snitch"
       "telegram"
       "whatsapp"
