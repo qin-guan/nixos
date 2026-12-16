@@ -16,6 +16,7 @@
     onActivation.cleanup = "uninstall";
 
     casks = [
+      "little-snitch"
       "telegram"
       "whatsapp"
     ];
