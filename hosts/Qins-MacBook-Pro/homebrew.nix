@@ -89,8 +89,6 @@
       "spotify"
       "vesktop"
 
-      # Development
-      "flox"
       # Also links the `but` CLI.
       "gitbutler"
 

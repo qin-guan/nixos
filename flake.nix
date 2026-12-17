@@ -147,6 +147,11 @@
         };
 
         modules = [
+	      ({ ... }: {
+		# Let Determinate Nix handle Nix configuration
+		nix.enable = false;
+	      })
+
           home-manager.darwinModules.home-manager
           nix-homebrew.darwinModules.nix-homebrew
 
