@@ -24,13 +24,6 @@ in
     just
     devenv
     devbox
-    unstable.csharpier
-
-    llm-agents.amp
-    llm-agents.grok
-    llm-agents.dsh
-    # Homebrew's fx is a different tool (a JSON viewer).
-    llm-agents.fx
   ];
 
   programs.home-manager.enable = true;
