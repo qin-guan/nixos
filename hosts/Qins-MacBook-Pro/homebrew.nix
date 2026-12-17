@@ -24,6 +24,9 @@
       "telegram"
       "whatsapp"
       "zen"
+	"rex-app"
+	"visual-studio-code"
+	"intellij-idea"
     ];
   };
 }
