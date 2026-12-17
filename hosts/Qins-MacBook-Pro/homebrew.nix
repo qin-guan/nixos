@@ -77,8 +77,7 @@
       "visual-studio-code"
       "intellij-idea"
 
-      # Terminal and editors
-      "ghostty"
+      # Editors
       "zed"
 
       # JetBrains and Android
