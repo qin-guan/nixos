@@ -2,7 +2,7 @@
 
 This repository contains the NixOS and Home Manager configuration for `qins-nixos`, and the nix-darwin configuration for `Qins-MacBook-Pro`.
 
-The macOS host is a bare skeleton in `hosts/Qins-MacBook-Pro/`: it shares `modules/core/nixpkgs.nix`, and wires up Home Manager. Homebrew itself is installed by nix-homebrew, and apps are Homebrew casks declared in `hosts/Qins-MacBook-Pro/homebrew.nix`. The tiling window manager is picked with `my.windowManager` in `hosts/Qins-MacBook-Pro/default.nix` (`omniwm`, `rift`, `paneru`, `spaceman` or `null`); see `window-manager.nix` there. Apply it with `sudo darwin-rebuild switch --flake .` (or `just update-darwin`).
+The macOS host is a bare skeleton in `hosts/Qins-MacBook-Pro/`: it shares `modules/core/nixpkgs.nix`, and wires up Home Manager. Homebrew itself is installed by nix-homebrew, and apps and CLIs are Homebrew casks and formulae declared in `hosts/Qins-MacBook-Pro/homebrew.nix`. Tools come from nixpkgs (`hosts/Qins-MacBook-Pro/home.nix`) only when Homebrew has no package or the tool's docs point Nix users at nixpkgs. `hosts/Qins-MacBook-Pro/shell.nix` configures zsh and the shell tools around the Homebrew binaries. The tiling window manager is picked with `my.windowManager` in `hosts/Qins-MacBook-Pro/default.nix` (`omniwm`, `rift`, `paneru`, `spaceman` or `null`); see `window-manager.nix` there. Apply it with `sudo darwin-rebuild switch --flake .` (or `just update-darwin`).
 
 Packages normally come from stable `nixpkgs`. Packages from `nixos-unstable` are available as `pkgs.unstable`:
 
