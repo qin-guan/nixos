@@ -9,15 +9,9 @@ let
   brew = "/opt/homebrew";
 in
 {
-  imports = [
-    ../../modules/home/eza.nix
-    ../../modules/home/jujutsu.nix
-    ../../modules/home/sapling.nix
-  ];
+  imports = [ ../../modules/home/eza.nix ];
 
   programs.eza.package = null;
-  programs.jujutsu.package = null;
-  programs.sapling.package = null;
 
   # Same aliases as modules/home/default.nix on NixOS.
   home.shellAliases = {
@@ -28,8 +22,6 @@ in
   };
 
   home.sessionPath = [
-    # node@24 is keg-only.
-    "${brew}/opt/node@24/bin"
     # dotnetup's installer drops its binary here, outside Homebrew and Nix.
     "$HOME/.dotnetup"
   ];

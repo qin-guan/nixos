@@ -23,12 +23,6 @@
     # configuration, so switching my.windowManager removes the previous cask.
     onActivation.cleanup = "uninstall";
 
-    taps = [
-      "dapr/tap" # dapr-cli: https://docs.dapr.io/getting-started/install-dapr-cli/
-      "docker/tap" # sbx: https://github.com/docker/sbx-releases
-      "microsoft/aspire" # aspire: https://aspire.dev/get-started/install-cli/
-    ];
-
     brews = [
       # Shell. macOS ships zsh; ./shell.nix sources these plugins.
       "zsh-autosuggestions"
@@ -40,8 +34,6 @@
 
       # Version control
       "gh"
-      "jj"
-      "sapling"
 
       # Terminal utilities
       "neovim"
@@ -62,19 +54,8 @@
       "nixfmt"
       "typst"
 
-      # Networking
-      "openconnect"
-      "wireguard-tools"
-      # Run `sudo netbird service install` once to start the daemon.
-      "netbird"
-
       # Development
-      # Keg-only: ./shell.nix puts its bin directory on PATH.
-      "node@24"
-      "dapr/tap/dapr-cli"
       "podman"
-      "lima"
-      "qemu"
 
       # AI coding agents
       "opencode"
@@ -96,39 +77,21 @@
       "visual-studio-code"
       "intellij-idea"
 
-      # Browsers
-      "google-chrome"
-      "firefox"
-
       # Terminal and editors
       "ghostty"
       "zed"
 
-      # JetBrains IDEs and Android
-      "webstorm"
+      # JetBrains and Android
       "goland"
-      "rider"
       "android-studio"
-
-      # Office
-      "libreoffice"
-      "onlyoffice"
 
       # Chat and media
       "slack"
       "spotify"
       "vesktop"
 
-      # Networking. Tailscale recommends the standalone app:
-      # https://tailscale.com/kb/1065/macos-variants
-      "cloudflare-warp"
-      "tailscale-app"
-
       # Development
-      "docker-desktop"
-      "docker/tap/sbx"
       "flox"
-      "microsoft/aspire/aspire"
       # Also links the `but` CLI.
       "gitbutler"
 
