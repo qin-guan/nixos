@@ -27,7 +27,6 @@
       # Shell. macOS ships zsh; ./shell.nix sources these plugins.
       "zsh-autosuggestions"
       "zsh-syntax-highlighting"
-      "starship"
       "zoxide"
       "eza"
       "mise"

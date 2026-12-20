@@ -20,7 +20,7 @@
   networking.hostName = hostname;
 
   # One of "omniwm", "rift", "paneru", "spaceman", or null.
-  my.windowManager = "paneru";
+  my.windowManager = "spaceman";
 
   # One of "alfred", "monarch", or null.
   my.launcher = "alfred";

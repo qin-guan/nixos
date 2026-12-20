@@ -15,7 +15,7 @@ in
 
   home.stateVersion = "26.05";
 
-  imports = [ ./shell.nix ];
+  imports = [ ./shell.nix ../../modules/home/starship.nix ];
 
   # Most tools come from Homebrew (./homebrew.nix). These come from Nix
   # instead: devenv's docs install it with Nix, and Homebrew has no package
