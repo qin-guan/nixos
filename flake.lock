@@ -398,16 +398,16 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798276444,
-        "narHash": "sha256-X8NueAfwEuX52Qc4b82ZVE+i8Mykfq72slHrEFWu7Oo=",
+        "lastModified": 1798370043,
+        "narHash": "sha256-GHHuCTMr1FiLK69mrqIlbsCY6y7Fy4T2cRxc6pNRjp0=",
         "owner": "jdx",
         "repo": "mise",
-        "rev": "0390ac454c75d81dcb838089254506834998da1c",
+        "rev": "fd0af48d3a53b72064f15880e5cd41867b8c353b",
         "type": "github"
       },
       "original": {
         "owner": "jdx",
-        "ref": "v2026.12.19",
+        "ref": "v2026.12.20",
         "repo": "mise",
         "type": "github"
       }
